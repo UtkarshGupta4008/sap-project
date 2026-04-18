@@ -1,0 +1,98 @@
+Smart Procurement System (SAP P2P Simulation)
+
+Overview
+This project demonstrates a simulated implementation of the Procure-to-Pay (P2P) cycle in SAP MM along with a custom ABAP ALV report for procurement analytics.
+
+
+Due to limited access to SAP systems, the project includes:
+
+
+ Conceptual SAP workflow
+ ABAP report code
+ Web-based working simulation
+
+Objectives
+
+ Understand SAP procurement lifecycle
+ Simulate real-world business processes
+ Develop analytical reporting using ABAP
+ Build a functional prototype without SAP access
+
+
+Procure-to-Pay (P2P) Flow
+
+Purchase Requisition → Purchase Order → Goods Receipt → Invoice → Payment
+
+Features
+SAP MM Simulation
+Material & Vendor Management
+Purchase Requisition (PR)
+Purchase Order (PO)
+Goods Receipt (GR)
+Invoice Verification
+
+ABAP ALV Report
+Displays procurement data
+Vendor-wise purchase details
+Material, quantity, and cost tracking
+
+
+Web-Based Simulation
+
+Add vendor orders
+View procurement records
+Real-time order table display
+
+Tech Stack
+    SAP MM (Conceptual)
+    ABAP (ALV Reporting)
+    HTML, CSS, JavaScript (Web Simulation)
+
+
+Project Structure
+
+SAP_Project/
+│
+├── Documentation.pdf
+├── ABAP_Code/
+│   └── Z_PROCUREMENT_ALV.abap
+├── Web_App/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── Screenshots/
+└── README.md
+
+
+How to Run
+
+Web Application
+1. Download the project
+2. Open `index.html` in browser
+3. Add vendor, material, quantity, and price
+4. View generated orders
+
+ABAP Report (Conceptual)
+Fetches data from:
+  EKKO (Purchase Order Header)
+  EKPO (Purchase Order Items)
+Displays output using ALV Grid
+
+Unique Highlights
+
+Combines SAP functional + technical concepts
+Includes ABAP development logic
+Provides working simulation without SAP access
+Demonstrates real-world procurement workflow
+
+Future Improvements
+SAP Fiori UI Integration
+AI-based demand forecasting
+Backend database integration
+Real-time analytics dashboard
+
+
+Author
+Utkarsh Gupta
+B.Tech IT | KIIT University
+

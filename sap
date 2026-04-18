@@ -1,0 +1,53 @@
+REPORT z_procurement_alv.
+
+TABLES: ekko, ekpo.
+TYPE-POOLS: slis.
+TYPES: BEGIN OF ty_data,
+        ebeln TYPE ekko-ebeln,
+        lifnr TYPE ekko-lifnr,
+        matnr TYPE ekpo-matnr,
+        menge TYPE ekpo-menge,
+        netwr TYPE ekpo-netwr,
+        bedat TYPE ekko-bedat,
+       END OF ty_data.
+DATA: it_data TYPE TABLE OF ty_data,
+      wa_data TYPE ty_data.
+DATA: it_fieldcat TYPE slis_t_fieldcat_alv,
+      wa_fieldcat TYPE slis_fieldcat_alv.
+
+START-OF-SELECTION.
+
+SELECT a~ebeln a~lifnr b~matnr b~menge b~netwr a~bedat
+  INTO TABLE it_data
+  FROM ekko AS a
+  INNER JOIN ekpo AS b
+  ON a~ebeln = b~ebeln.
+
+PERFORM build_fieldcat.
+PERFORM display_alv.
+
+FORM build_fieldcat.
+
+  PERFORM add_field 'EBELN' 'PO Number'.
+  PERFORM add_field 'LIFNR' 'Vendor'.
+  PERFORM add_field 'MATNR' 'Material'.
+  PERFORM add_field 'MENGE' 'Quantity'.
+  PERFORM add_field 'NETWR' 'Net Value'.
+  PERFORM add_field 'BEDAT' 'PO Date'.
+
+ENDFORM.
+FORM add_field USING p_field p_text.
+  CLEAR wa_fieldcat.
+  wa_fieldcat-fieldname = p_field.
+  wa_fieldcat-seltext_m = p_text.
+  APPEND wa_fieldcat TO it_fieldcat.
+ENDFORM.
+
+FORM display_alv.
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
+    EXPORTING
+      it_fieldcat = it_fieldcat
+    TABLES
+      t_outtab    = it_data.
+ENDFORM.
+
